@@ -125,7 +125,7 @@ doc := export.Build(rep, export.Options{})
 | `analyze` | detección + parser + resolución de importados |
 | `export` | JSON, CSV y tabla |
 
-La versión web, que analiza un programa completo y sus diseños importados, está en [recordlayout-web](https://github.com/facundogirardi/recordlayout-web).
+La versión web, que analiza un programa completo y sus diseños importados, está en [recordlayout-web](https://github.com/facundogirardi/recordlayout-web) ([demo en vivo](https://recordlayout-web-1002593836580.us-central1.run.app)).
 
 ## Por qué Go
 
@@ -134,3 +134,23 @@ El trabajo es liviano (parsear texto), así que Go y Rust rinden prácticamente 
 ## Licencia
 
 MIT
+
+<!-- portfolio:start -->
+---
+
+### Más proyectos
+
+Este repo forma parte de mi portfolio de **Go, Cloud (GCP), Python e IA aplicada a la modernización mainframe**.
+
+| Proyecto | Qué hace | Stack |
+|---|---|---|
+| [legacy2go-ai](https://github.com/facundogirardi/legacy2go-ai) | Traduce Natural, COBOL y JCL a Go idiomático usando Claude | Go · IA |
+| [mainframe-mcp](https://github.com/facundogirardi/mainframe-mcp) | Servidor MCP para que agentes de IA analicen JCL de z/OS | Python · MCP |
+| [recordlayout-web](https://github.com/facundogirardi/recordlayout-web) | Diseños de registro COBOL/Natural en la web ([demo](https://recordlayout-web-1002593836580.us-central1.run.app)) | Go · TypeScript · Cloud Run |
+| [gcp-mainframe-ingest](https://github.com/facundogirardi/gcp-mainframe-ingest) | Pipeline serverless GCS → Eventarc → Cloud Run → BigQuery con Terraform | Go · GCP |
+| [go-scraper](https://github.com/facundogirardi/go-scraper) | Crawler concurrente con CLI y versión web en tiempo real | Go · TypeScript |
+| [mfconv](https://github.com/facundogirardi/mfconv) | Conversor de archivos mainframe (EBCDIC, COMP-3) a CSV/JSONL | Rust |
+| [go-para-natural](https://github.com/facundogirardi/go-para-natural) | Curso de Go para programadores Natural/ADABAS | Go |
+
+[Perfil de GitHub](https://github.com/facundogirardi) · [CV](https://storage.googleapis.com/cv-facundo-2026/CV-Facundo-Girardi.pdf) · [LinkedIn](https://www.linkedin.com/in/facundo-girardi/)
+<!-- portfolio:end -->
