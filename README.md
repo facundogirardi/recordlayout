@@ -34,6 +34,11 @@ NIV  CAMPO               TIPO          FORMATO           DESDE  HASTA  LONG  OCC
 Totales: 12 campos, 3 grupos, 38 bytes numéricos, 105 alfanuméricos, 1 REDEFINES, 1 con OCCURS
 ```
 
+## Objetivo
+
+- Obtener el **diseño de registro** de un copybook COBOL o una data area Natural directo del fuente, con posiciones, largos y totales exactos.
+- Es la librería base que usan [recordlayout-web](https://github.com/facundogirardi/recordlayout-web) y otras herramientas de modernización.
+
 ## Qué entiende
 
 **COBOL**
@@ -130,6 +135,38 @@ La versión web, que analiza un programa completo y sus diseños importados, est
 ## Por qué Go
 
 El trabajo es liviano (parsear texto), así que Go y Rust rinden prácticamente igual. Go permite compartir esta misma librería con el backend web, compila un binario único sin dependencias para cada plataforma y los tests corren en segundos.
+
+## Cómo levantarlo
+
+Requisito: [Go](https://go.dev/dl/) 1.22 o superior.
+
+```bash
+go install github.com/facundogirardi/recordlayout/cmd/recordlayout@latest
+recordlayout -y testdata/CLIENTE.cpy
+```
+
+Desde el código: `go run ./cmd/recordlayout testdata/CLIENTE.cpy`. También hay binarios en [Releases](https://github.com/facundogirardi/recordlayout/releases).
+
+## Flujo de trabajo con Git
+
+- `main` es la rama estable: siempre compila y pasa los tests.
+- Cada cambio se hace en una rama corta que sale de `main`, con un prefijo según el tipo: `feat/`, `fix/`, `docs/` o `chore/`.
+- Los commits son chicos y describen qué cambia y por qué (por ejemplo, `fix: redondeo de importes negativos`).
+- Se abre un Pull Request contra `main`. GitHub Actions corre `gofmt`, `go vet` y los tests con `-race` y cobertura. Se mergea solo con el CI en verde.
+
+```bash
+git switch main && git pull
+git switch -c feat/mi-cambio
+# cambios + tests; antes de subir, lo mismo que corre el CI:
+gofmt -l .          # no tiene que listar nada
+go vet ./...
+go test -race ./...
+git add -A && git commit -m "feat: descripción del cambio"
+git push -u origin feat/mi-cambio
+gh pr create --fill
+```
+
+Para publicar una versión se crea un tag `vX.Y.Z` sobre `main` (`git tag v1.2.0 && git push origin v1.2.0`). El CI compila los binarios para cada sistema operativo y crea el release en GitHub.
 
 ## Licencia
 
